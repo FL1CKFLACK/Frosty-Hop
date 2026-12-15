@@ -1,0 +1,425 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #1589b3 0%, #1eabd6 65%, #56c7e8 100%);
+    font-family: monospace, sans-serif;
+    overflow-x: hidden;
+    padding: 12px;
+}
+
+.scene {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn {
+    background: rgba(255, 255, 255, 0.92);
+    color: #1f2933;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    transition: transform 0.12s ease, background 0.15s ease;
+    touch-action: manipulation;
+}
+
+.btn:active {
+    background: #ffffff;
+    transform: scale(0.97);
+}
+
+.btn-small {
+    padding: 6px 10px;
+}
+
+#elka, #shariki, #verevka,
+#sugrob1, #sugrob2, #sugrob5, #sugrob6 {
+    display: none;
+}
+
+#sugroby div {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    pointer-events: none;
+}
+
+#sugrob3, #sugrob4 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle at 35% 25%, #ffffff 0%, #eef9fc 65%, #cce8f2 100%);
+    box-shadow: inset 0 -18px 30px rgba(30, 120, 160, 0.14);
+    z-index: 0;
+}
+
+#sugrob3 {
+    border-radius: 38%;
+    translate: -100px 370px;
+}
+
+#sugrob4 {
+    border-radius: 100%;
+    translate: 300px 300px;
+}
+
+.game {
+    position: relative;
+    width: 100%;
+    height: 250px;
+    border-bottom: 2px solid #535353;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.game.paused * {
+    animation-play-state: paused !important;
+}
+
+#game-name {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #535353;
+    user-select: none;
+}
+
+#score {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #535353;
+    user-select: none;
+}
+
+#snowman {
+    position: absolute;
+    bottom: 0;
+    left: 30px;
+    width: 40px;
+    height: 44px;
+    font-size: 36px;
+    line-height: 44px;
+    text-align: center;
+    user-select: none;
+}
+
+.jump {
+    animation: jump 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+@keyframes jump {
+    0% { bottom: 0; }
+    45% { bottom: 95px; }
+    55% { bottom: 95px; }
+    100% { bottom: 0; }
+}
+
+.obstacle {
+    position: absolute;
+    bottom: 0;
+    left: 100%;
+    width: 30px;
+    height: 40px;
+    font-size: 32px;
+    line-height: 40px;
+    text-align: center;
+    user-select: none;
+}
+
+.collected {
+    opacity: 0;
+}
+
+#plus-one {
+    position: absolute;
+    left: 34px;
+    bottom: 52px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #16a34a;
+    pointer-events: none;
+    animation: floatUp 0.65s ease-out forwards;
+}
+
+@keyframes floatUp {
+    0% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-24px); }
+}
+
+#game-over {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.88);
+    color: #333333;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+    padding: 16px;
+}
+
+.greeting-card {
+    background: rgba(255, 255, 255, 0.95);
+    color: #1f2933;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+}
+
+.greeting-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.greeting-header h2 {
+    font-size: 16px;
+}
+
+.greeting-card p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh) translateX(0); }
+    100% { transform: translateY(110vh) translateX(20px); }
+}
+
+.snowflake {
+    position: fixed;
+    top: -10px;
+    color: white;
+    font-size: 1.2em;
+    animation: fall linear infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes bulbTwinkle {
+    0%, 100% {
+        filter: brightness(1) drop-shadow(0 0 4px currentColor);
+        transform: scale(1) rotate(-3deg);
+    }
+    50% {
+        filter: brightness(1.35) drop-shadow(0 0 10px currentColor);
+        transform: scale(1.12) rotate(3deg);
+    }
+}
+
+@media (min-width: 769px) {
+    .scene {
+        width: 95vw;
+        gap: 12px;
+    }
+
+    .btn {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+
+    .btn:hover {
+        background: #ffffff;
+        transform: translateY(-1px);
+    }
+
+    .btn-small {
+        padding: 2px 8px;
+    }
+
+    .game {
+        height: 300px;
+    }
+
+    #game-name {
+        left: 16px;
+        font-size: 16px;
+    }
+
+    #score {
+        right: 16px;
+        font-size: 16px;
+    }
+
+    #snowman {
+        left: 50px;
+    }
+
+    #plus-one {
+        left: 54px;
+    }
+
+    #game-over {
+        font-size: 16px;
+    }
+
+    .greeting-card {
+        padding: 16px 20px;
+    }
+
+    .greeting-header h2 {
+        font-size: 18px;
+    }
+
+    .snowflake {
+        font-size: 1.5em;
+    }
+
+    #sugrob1, #sugrob2, #sugrob5, #sugrob6 {
+        display: block;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle at 35% 25%, #ffffff 0%, #eef9fc 65%, #cce8f2 100%);
+        box-shadow: inset 0 -18px 30px rgba(30, 120, 160, 0.14);
+        z-index: 0;
+    }
+
+    #sugrob1 { border-radius: 100%; translate: -700px 400px; }
+    #sugrob2 { border-radius: 100%; translate: -400px 350px; }
+    #sugrob5 { border-radius: 100%; translate: 500px 350px; }
+    #sugrob6 { border-radius: 100%; translate: 800px 350px; }
+}
+
+@media (min-width: 1201px) {
+    #elka, #shariki, #verevka {
+        display: block;
+    }
+
+    #elka div, #shariki div, #verevka div {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        pointer-events: none;
+    }
+
+    #elka1 {
+        width: 0; height: 0;
+        border-left: 200px solid transparent;
+        border-right: 200px solid transparent;
+        border-bottom: 190px solid #19e33b;
+        translate: -700px -50px;
+        z-index: 0;
+    }
+
+    #elka2 {
+        width: 0; height: 0;
+        border-left: 180px solid transparent;
+        border-right: 180px solid transparent;
+        border-bottom: 170px solid #19e33b;
+        translate: -700px -170px;
+        z-index: 0;
+    }
+
+    #elka3 {
+        width: 0; height: 0;
+        border-left: 150px solid transparent;
+        border-right: 150px solid transparent;
+        border-bottom: 130px solid #19e33b;
+        translate: -700px -270px;
+        z-index: 0;
+    }
+
+    #elka4 {
+        width: 0; height: 0;
+        border-left: 170px solid transparent;
+        border-right: 170px solid transparent;
+        border-bottom: 160px solid #19e33b;
+        translate: 700px -40px;
+        z-index: 0;
+    }
+
+    #elka5 {
+        width: 0; height: 0;
+        border-left: 150px solid transparent;
+        border-right: 150px solid transparent;
+        border-bottom: 140px solid #19e33b;
+        translate: 700px -140px;
+        z-index: 0;
+    }
+
+    #elka6 {
+        width: 0; height: 0;
+        border-left: 120px solid transparent;
+        border-right: 120px solid transparent;
+        border-bottom: 100px solid #19e33b;
+        translate: 700px -230px;
+        z-index: 0;
+    }
+
+    #derevo1 {
+        width: 91px; height: 120px;
+        background: #855a1b;
+        z-index: 0;
+        translate: 700px 100px;
+    }
+
+    #derevo2 {
+        width: 91px; height: 120px;
+        background: #855a1b;
+        z-index: 0;
+        translate: -700px 100px;
+    }
+}
+
+    #verevka1 { width: 300px; height: 3px; background: #594d3b; transform: rotate(10deg); z-index: 0; translate: -550px -310px; }
+    #verevka2 { width: 300px; height: 3px; background: #594d3b; transform: rotate(15deg); z-index: 0; translate: -260px -246px; }
+    #verevka3 { width: 200px; height: 3px; background: #594d3b; z-index: 0; translate: -20px -208px; }
+    #verevka4 { width: 300px; height: 3px; background: #594d3b; transform: rotate(-8deg); z-index: 0; translate: 225px -228px; }
+    #verevka5 { width: 350px; height: 3px; background: #594d3b; transform: rotate(-5deg); z-index: 0; translate: 530px -260px; }
+
+    #shariki div {
+        width: 25px;
+        height: 25px;
+        border-radius: 100%;
+        z-index: 1;
+        animation: bulbTwinkle 1.8s ease-in-out infinite;
+    }
+
+    #sharik1 { background: #fa1919; color: #fa1919; translate: -570px -300px; animation-delay: 0s; }
+    #sharik2 { background: #19fa4a; color: #19fa4a; translate: -500px -300px; animation-delay: 0.2s; }
+    #sharik3 { background: #19a7fa; color: #19a7fa; translate: -400px -280px; animation-delay: 0.4s; }
+    #sharik4 { background: #be19fa; color: #be19fa; translate: -350px -260px; animation-delay: 0.6s; }
+    #sharik5 { background: #fa1991; color: #fa1991; translate: -280px -240px; animation-delay: 0.8s; }
+    #sharik6 { background: #dcfa19; color: #dcfa19; translate: -200px -220px; animation-delay: 1s; }
+    #sharik7 { background: #198dfa; color: #198dfa; translate: -100px -200px; animation-delay: 1.2s; }
